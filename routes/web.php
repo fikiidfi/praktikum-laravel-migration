@@ -22,34 +22,37 @@ Route::get('/tes-halaman', function () {
     return 'Laravel berhasil menampilkan halaman!';
 });
 
-// Menampilkan daftar jurusan
+// ROUTE JURUSAN
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
 
-// Menampilkan form tambah jurusan
 Route::get('/jurusan/create', [JurusanController::class, 'create'])
     ->name('jurusan.create');
 
-// Memproses dan menyimpan data jurusan
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
-// Menampilkan detail jurusan
 Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show');
 
-// Menampilkan seluruh data mata kuliah
+// ROUTE UPDATE DATA JURUSAN
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
+// ROUTE MATA KULIAH
 Route::get('/matakuliah', [MataKuliahController::class, 'index'])
     ->name('matakuliah.index');
 
-// Menampilkan form tambah mata kuliah
 Route::get('/matakuliah/create', [MataKuliahController::class, 'create'])
     ->name('matakuliah.create');
 
-// Memproses dan menyimpan data mata kuliah
 Route::post('/matakuliah', [MataKuliahController::class, 'store'])
     ->name('matakuliah.store');
 
-// Menampilkan detail mata kuliah berdasarkan ID
 Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])
     ->name('matakuliah.show');
